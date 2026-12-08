@@ -53,6 +53,19 @@ void EnableFullDpiSupportIfAvailable(HWND hwnd) {
   FreeLibrary(user32_module);
 }
 
+bool IsSystemLightTheme() {
+  DWORD light_mode = 1;
+  DWORD light_mode_size = sizeof(light_mode);
+  LSTATUS result = RegGetValue(HKEY_CURRENT_USER, kGetPreferredBrightnessRegKey,
+                               kGetPreferredBrightnessRegValue,
+                               RRF_RT_REG_DWORD, nullptr, &light_mode,
+                               &light_mode_size);
+  if (result == ERROR_SUCCESS) {
+    return light_mode != 0;
+  }
+  return true;
+}
+
 }  // namespace
 
 // Manages the Win32Window's window class registration.
@@ -212,6 +225,20 @@ Win32Window::MessageHandler(HWND hwnd,
         SetFocus(child_content_);
       }
       return 0;
+
+    case WM_ERASEBKGND: {
+      HDC hdc = reinterpret_cast<HDC>(wparam);
+      RECT rect;
+      GetClientRect(hwnd, &rect);
+      // Paint Dreamisle breathing canvas color (#F1EDF7 light / #1A1024 dark)
+      // to eliminate white flashes prior to first Flutter frame or during resize.
+      const COLORREF bg_color =
+          IsSystemLightTheme() ? RGB(241, 237, 247) : RGB(26, 16, 36);
+      HBRUSH brush = CreateSolidBrush(bg_color);
+      FillRect(hdc, &rect, brush);
+      DeleteObject(brush);
+      return 1;
+    }
 
     case WM_DWMCOLORIZATIONCOLORCHANGED:
       UpdateTheme(hwnd);

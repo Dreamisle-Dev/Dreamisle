@@ -3,6 +3,7 @@
 
 // ignore_for_file: unused_import, unused_element, unnecessary_import, duplicate_ignore, invalid_use_of_internal_member, annotate_overrides, non_constant_identifier_names, curly_braces_in_flow_control_structures, prefer_const_literals_to_create_immutables, unused_field
 
+import 'api/player_api.dart';
 import 'api/simple.dart';
 
 import 'dart:async';
@@ -10,6 +11,7 @@ import 'dart:convert';
 import 'dart:ffi' as ffi;
 
 import 'frb_generated.dart';
+import 'models.dart';
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated_io.dart';
 
@@ -22,10 +24,239 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   });
 
   @protected
+  AnyhowException dco_decode_AnyhowException(dynamic raw);
+
+  @protected
+  RustStreamSink<PlaybackClockEvent>
+  dco_decode_StreamSink_playback_clock_event_Sse(dynamic raw);
+
+  @protected
+  RustStreamSink<PlaybackSnapshot> dco_decode_StreamSink_playback_snapshot_Sse(
+    dynamic raw,
+  );
+
+  @protected
+  RustStreamSink<PlayerEvent> dco_decode_StreamSink_player_event_Sse(
+    dynamic raw,
+  );
+
+  @protected
+  RustStreamSink<SpectrumFrame> dco_decode_StreamSink_spectrum_frame_Sse(
+    dynamic raw,
+  );
+
+  @protected
   String dco_decode_String(dynamic raw);
 
   @protected
+  ActiveQueueInfo dco_decode_active_queue_info(dynamic raw);
+
+  @protected
+  ActiveQueueKind dco_decode_active_queue_kind(dynamic raw);
+
+  @protected
+  AlbumGroup dco_decode_album_group(dynamic raw);
+
+  @protected
+  AppSettings dco_decode_app_settings(dynamic raw);
+
+  @protected
+  bool dco_decode_bool(dynamic raw);
+
+  @protected
+  ActiveQueueInfo dco_decode_box_autoadd_active_queue_info(dynamic raw);
+
+  @protected
+  bool dco_decode_box_autoadd_bool(dynamic raw);
+
+  @protected
+  int dco_decode_box_autoadd_i_32(dynamic raw);
+
+  @protected
+  PlatformInt64 dco_decode_box_autoadd_i_64(dynamic raw);
+
+  @protected
+  SortMode dco_decode_box_autoadd_sort_mode(dynamic raw);
+
+  @protected
+  Track dco_decode_box_autoadd_track(dynamic raw);
+
+  @protected
+  int dco_decode_box_autoadd_u_32(dynamic raw);
+
+  @protected
+  BigInt dco_decode_box_autoadd_u_64(dynamic raw);
+
+  @protected
+  EqPresetInfo dco_decode_eq_preset_info(dynamic raw);
+
+  @protected
+  EqState dco_decode_eq_state(dynamic raw);
+
+  @protected
+  double dco_decode_f_32(dynamic raw);
+
+  @protected
+  double dco_decode_f_64(dynamic raw);
+
+  @protected
+  FolderNode dco_decode_folder_node(dynamic raw);
+
+  @protected
+  int dco_decode_i_32(dynamic raw);
+
+  @protected
+  PlatformInt64 dco_decode_i_64(dynamic raw);
+
+  @protected
+  LetterIndexItem dco_decode_letter_index_item(dynamic raw);
+
+  @protected
+  LibrarySyncResult dco_decode_library_sync_result(dynamic raw);
+
+  @protected
+  List<String> dco_decode_list_String(dynamic raw);
+
+  @protected
+  List<AlbumGroup> dco_decode_list_album_group(dynamic raw);
+
+  @protected
+  List<EqPresetInfo> dco_decode_list_eq_preset_info(dynamic raw);
+
+  @protected
+  List<FolderNode> dco_decode_list_folder_node(dynamic raw);
+
+  @protected
+  List<LetterIndexItem> dco_decode_list_letter_index_item(dynamic raw);
+
+  @protected
+  List<LyricLine> dco_decode_list_lyric_line(dynamic raw);
+
+  @protected
+  List<LyricWord> dco_decode_list_lyric_word(dynamic raw);
+
+  @protected
+  List<OnlineAlbumItem> dco_decode_list_online_album_item(dynamic raw);
+
+  @protected
+  List<OnlinePlaylistItem> dco_decode_list_online_playlist_item(dynamic raw);
+
+  @protected
+  List<PaletteRgb> dco_decode_list_palette_rgb(dynamic raw);
+
+  @protected
+  List<Playlist> dco_decode_list_playlist(dynamic raw);
+
+  @protected
+  Float32List dco_decode_list_prim_f_32_strict(dynamic raw);
+
+  @protected
+  List<double> dco_decode_list_prim_f_64_loose(dynamic raw);
+
+  @protected
+  Float64List dco_decode_list_prim_f_64_strict(dynamic raw);
+
+  @protected
   Uint8List dco_decode_list_prim_u_8_strict(dynamic raw);
+
+  @protected
+  List<StatsRankItem> dco_decode_list_stats_rank_item(dynamic raw);
+
+  @protected
+  List<Track> dco_decode_list_track(dynamic raw);
+
+  @protected
+  LyricLine dco_decode_lyric_line(dynamic raw);
+
+  @protected
+  LyricWord dco_decode_lyric_word(dynamic raw);
+
+  @protected
+  OnlineAlbumItem dco_decode_online_album_item(dynamic raw);
+
+  @protected
+  OnlineExploreResult dco_decode_online_explore_result(dynamic raw);
+
+  @protected
+  OnlinePlaylistItem dco_decode_online_playlist_item(dynamic raw);
+
+  @protected
+  OnlineSearchResult dco_decode_online_search_result(dynamic raw);
+
+  @protected
+  String? dco_decode_opt_String(dynamic raw);
+
+  @protected
+  bool? dco_decode_opt_box_autoadd_bool(dynamic raw);
+
+  @protected
+  int? dco_decode_opt_box_autoadd_i_32(dynamic raw);
+
+  @protected
+  PlatformInt64? dco_decode_opt_box_autoadd_i_64(dynamic raw);
+
+  @protected
+  SortMode? dco_decode_opt_box_autoadd_sort_mode(dynamic raw);
+
+  @protected
+  Track? dco_decode_opt_box_autoadd_track(dynamic raw);
+
+  @protected
+  int? dco_decode_opt_box_autoadd_u_32(dynamic raw);
+
+  @protected
+  BigInt? dco_decode_opt_box_autoadd_u_64(dynamic raw);
+
+  @protected
+  PaletteRgb dco_decode_palette_rgb(dynamic raw);
+
+  @protected
+  PlayMode dco_decode_play_mode(dynamic raw);
+
+  @protected
+  PlaybackClockEvent dco_decode_playback_clock_event(dynamic raw);
+
+  @protected
+  PlaybackSnapshot dco_decode_playback_snapshot(dynamic raw);
+
+  @protected
+  PlaybackStatus dco_decode_playback_status(dynamic raw);
+
+  @protected
+  PlayerEvent dco_decode_player_event(dynamic raw);
+
+  @protected
+  Playlist dco_decode_playlist(dynamic raw);
+
+  @protected
+  QrLoginInit dco_decode_qr_login_init(dynamic raw);
+
+  @protected
+  QrLoginPollResult dco_decode_qr_login_poll_result(dynamic raw);
+
+  @protected
+  SortMode dco_decode_sort_mode(dynamic raw);
+
+  @protected
+  SpectrumFrame dco_decode_spectrum_frame(dynamic raw);
+
+  @protected
+  StatsRankItem dco_decode_stats_rank_item(dynamic raw);
+
+  @protected
+  StatsSnapshot dco_decode_stats_snapshot(dynamic raw);
+
+  @protected
+  Track dco_decode_track(dynamic raw);
+
+  @protected
+  TrackSource dco_decode_track_source(dynamic raw);
+
+  @protected
+  int dco_decode_u_32(dynamic raw);
+
+  @protected
+  BigInt dco_decode_u_64(dynamic raw);
 
   @protected
   int dco_decode_u_8(dynamic raw);
@@ -34,10 +265,263 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void dco_decode_unit(dynamic raw);
 
   @protected
+  AnyhowException sse_decode_AnyhowException(SseDeserializer deserializer);
+
+  @protected
+  RustStreamSink<PlaybackClockEvent>
+  sse_decode_StreamSink_playback_clock_event_Sse(SseDeserializer deserializer);
+
+  @protected
+  RustStreamSink<PlaybackSnapshot> sse_decode_StreamSink_playback_snapshot_Sse(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  RustStreamSink<PlayerEvent> sse_decode_StreamSink_player_event_Sse(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  RustStreamSink<SpectrumFrame> sse_decode_StreamSink_spectrum_frame_Sse(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   String sse_decode_String(SseDeserializer deserializer);
 
   @protected
+  ActiveQueueInfo sse_decode_active_queue_info(SseDeserializer deserializer);
+
+  @protected
+  ActiveQueueKind sse_decode_active_queue_kind(SseDeserializer deserializer);
+
+  @protected
+  AlbumGroup sse_decode_album_group(SseDeserializer deserializer);
+
+  @protected
+  AppSettings sse_decode_app_settings(SseDeserializer deserializer);
+
+  @protected
+  bool sse_decode_bool(SseDeserializer deserializer);
+
+  @protected
+  ActiveQueueInfo sse_decode_box_autoadd_active_queue_info(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  bool sse_decode_box_autoadd_bool(SseDeserializer deserializer);
+
+  @protected
+  int sse_decode_box_autoadd_i_32(SseDeserializer deserializer);
+
+  @protected
+  PlatformInt64 sse_decode_box_autoadd_i_64(SseDeserializer deserializer);
+
+  @protected
+  SortMode sse_decode_box_autoadd_sort_mode(SseDeserializer deserializer);
+
+  @protected
+  Track sse_decode_box_autoadd_track(SseDeserializer deserializer);
+
+  @protected
+  int sse_decode_box_autoadd_u_32(SseDeserializer deserializer);
+
+  @protected
+  BigInt sse_decode_box_autoadd_u_64(SseDeserializer deserializer);
+
+  @protected
+  EqPresetInfo sse_decode_eq_preset_info(SseDeserializer deserializer);
+
+  @protected
+  EqState sse_decode_eq_state(SseDeserializer deserializer);
+
+  @protected
+  double sse_decode_f_32(SseDeserializer deserializer);
+
+  @protected
+  double sse_decode_f_64(SseDeserializer deserializer);
+
+  @protected
+  FolderNode sse_decode_folder_node(SseDeserializer deserializer);
+
+  @protected
+  int sse_decode_i_32(SseDeserializer deserializer);
+
+  @protected
+  PlatformInt64 sse_decode_i_64(SseDeserializer deserializer);
+
+  @protected
+  LetterIndexItem sse_decode_letter_index_item(SseDeserializer deserializer);
+
+  @protected
+  LibrarySyncResult sse_decode_library_sync_result(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<String> sse_decode_list_String(SseDeserializer deserializer);
+
+  @protected
+  List<AlbumGroup> sse_decode_list_album_group(SseDeserializer deserializer);
+
+  @protected
+  List<EqPresetInfo> sse_decode_list_eq_preset_info(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<FolderNode> sse_decode_list_folder_node(SseDeserializer deserializer);
+
+  @protected
+  List<LetterIndexItem> sse_decode_list_letter_index_item(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<LyricLine> sse_decode_list_lyric_line(SseDeserializer deserializer);
+
+  @protected
+  List<LyricWord> sse_decode_list_lyric_word(SseDeserializer deserializer);
+
+  @protected
+  List<OnlineAlbumItem> sse_decode_list_online_album_item(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<OnlinePlaylistItem> sse_decode_list_online_playlist_item(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<PaletteRgb> sse_decode_list_palette_rgb(SseDeserializer deserializer);
+
+  @protected
+  List<Playlist> sse_decode_list_playlist(SseDeserializer deserializer);
+
+  @protected
+  Float32List sse_decode_list_prim_f_32_strict(SseDeserializer deserializer);
+
+  @protected
+  List<double> sse_decode_list_prim_f_64_loose(SseDeserializer deserializer);
+
+  @protected
+  Float64List sse_decode_list_prim_f_64_strict(SseDeserializer deserializer);
+
+  @protected
   Uint8List sse_decode_list_prim_u_8_strict(SseDeserializer deserializer);
+
+  @protected
+  List<StatsRankItem> sse_decode_list_stats_rank_item(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<Track> sse_decode_list_track(SseDeserializer deserializer);
+
+  @protected
+  LyricLine sse_decode_lyric_line(SseDeserializer deserializer);
+
+  @protected
+  LyricWord sse_decode_lyric_word(SseDeserializer deserializer);
+
+  @protected
+  OnlineAlbumItem sse_decode_online_album_item(SseDeserializer deserializer);
+
+  @protected
+  OnlineExploreResult sse_decode_online_explore_result(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  OnlinePlaylistItem sse_decode_online_playlist_item(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  OnlineSearchResult sse_decode_online_search_result(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  String? sse_decode_opt_String(SseDeserializer deserializer);
+
+  @protected
+  bool? sse_decode_opt_box_autoadd_bool(SseDeserializer deserializer);
+
+  @protected
+  int? sse_decode_opt_box_autoadd_i_32(SseDeserializer deserializer);
+
+  @protected
+  PlatformInt64? sse_decode_opt_box_autoadd_i_64(SseDeserializer deserializer);
+
+  @protected
+  SortMode? sse_decode_opt_box_autoadd_sort_mode(SseDeserializer deserializer);
+
+  @protected
+  Track? sse_decode_opt_box_autoadd_track(SseDeserializer deserializer);
+
+  @protected
+  int? sse_decode_opt_box_autoadd_u_32(SseDeserializer deserializer);
+
+  @protected
+  BigInt? sse_decode_opt_box_autoadd_u_64(SseDeserializer deserializer);
+
+  @protected
+  PaletteRgb sse_decode_palette_rgb(SseDeserializer deserializer);
+
+  @protected
+  PlayMode sse_decode_play_mode(SseDeserializer deserializer);
+
+  @protected
+  PlaybackClockEvent sse_decode_playback_clock_event(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  PlaybackSnapshot sse_decode_playback_snapshot(SseDeserializer deserializer);
+
+  @protected
+  PlaybackStatus sse_decode_playback_status(SseDeserializer deserializer);
+
+  @protected
+  PlayerEvent sse_decode_player_event(SseDeserializer deserializer);
+
+  @protected
+  Playlist sse_decode_playlist(SseDeserializer deserializer);
+
+  @protected
+  QrLoginInit sse_decode_qr_login_init(SseDeserializer deserializer);
+
+  @protected
+  QrLoginPollResult sse_decode_qr_login_poll_result(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  SortMode sse_decode_sort_mode(SseDeserializer deserializer);
+
+  @protected
+  SpectrumFrame sse_decode_spectrum_frame(SseDeserializer deserializer);
+
+  @protected
+  StatsRankItem sse_decode_stats_rank_item(SseDeserializer deserializer);
+
+  @protected
+  StatsSnapshot sse_decode_stats_snapshot(SseDeserializer deserializer);
+
+  @protected
+  Track sse_decode_track(SseDeserializer deserializer);
+
+  @protected
+  TrackSource sse_decode_track_source(SseDeserializer deserializer);
+
+  @protected
+  int sse_decode_u_32(SseDeserializer deserializer);
+
+  @protected
+  BigInt sse_decode_u_64(SseDeserializer deserializer);
 
   @protected
   int sse_decode_u_8(SseDeserializer deserializer);
@@ -46,13 +530,202 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_decode_unit(SseDeserializer deserializer);
 
   @protected
-  int sse_decode_i_32(SseDeserializer deserializer);
+  void sse_encode_AnyhowException(
+    AnyhowException self,
+    SseSerializer serializer,
+  );
 
   @protected
-  bool sse_decode_bool(SseDeserializer deserializer);
+  void sse_encode_StreamSink_playback_clock_event_Sse(
+    RustStreamSink<PlaybackClockEvent> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_StreamSink_playback_snapshot_Sse(
+    RustStreamSink<PlaybackSnapshot> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_StreamSink_player_event_Sse(
+    RustStreamSink<PlayerEvent> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_StreamSink_spectrum_frame_Sse(
+    RustStreamSink<SpectrumFrame> self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_String(String self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_active_queue_info(
+    ActiveQueueInfo self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_active_queue_kind(
+    ActiveQueueKind self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_album_group(AlbumGroup self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_app_settings(AppSettings self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_bool(bool self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_active_queue_info(
+    ActiveQueueInfo self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_bool(bool self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_i_32(int self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_i_64(
+    PlatformInt64 self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_sort_mode(
+    SortMode self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_track(Track self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_u_32(int self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_u_64(BigInt self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_eq_preset_info(EqPresetInfo self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_eq_state(EqState self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_f_32(double self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_f_64(double self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_folder_node(FolderNode self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_i_32(int self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_i_64(PlatformInt64 self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_letter_index_item(
+    LetterIndexItem self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_library_sync_result(
+    LibrarySyncResult self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_String(List<String> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_album_group(
+    List<AlbumGroup> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_eq_preset_info(
+    List<EqPresetInfo> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_folder_node(
+    List<FolderNode> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_letter_index_item(
+    List<LetterIndexItem> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_lyric_line(
+    List<LyricLine> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_lyric_word(
+    List<LyricWord> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_online_album_item(
+    List<OnlineAlbumItem> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_online_playlist_item(
+    List<OnlinePlaylistItem> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_palette_rgb(
+    List<PaletteRgb> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_playlist(List<Playlist> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_prim_f_32_strict(
+    Float32List self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_prim_f_64_loose(
+    List<double> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_prim_f_64_strict(
+    Float64List self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_list_prim_u_8_strict(
@@ -61,16 +734,142 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_list_stats_rank_item(
+    List<StatsRankItem> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_track(List<Track> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_lyric_line(LyricLine self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_lyric_word(LyricWord self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_online_album_item(
+    OnlineAlbumItem self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_online_explore_result(
+    OnlineExploreResult self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_online_playlist_item(
+    OnlinePlaylistItem self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_online_search_result(
+    OnlineSearchResult self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_String(String? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_box_autoadd_bool(bool? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_box_autoadd_i_32(int? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_box_autoadd_i_64(
+    PlatformInt64? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_sort_mode(
+    SortMode? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_track(Track? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_box_autoadd_u_32(int? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_box_autoadd_u_64(BigInt? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_palette_rgb(PaletteRgb self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_play_mode(PlayMode self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_playback_clock_event(
+    PlaybackClockEvent self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_playback_snapshot(
+    PlaybackSnapshot self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_playback_status(
+    PlaybackStatus self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_player_event(PlayerEvent self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_playlist(Playlist self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_qr_login_init(QrLoginInit self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_qr_login_poll_result(
+    QrLoginPollResult self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_sort_mode(SortMode self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_spectrum_frame(SpectrumFrame self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_stats_rank_item(StatsRankItem self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_stats_snapshot(StatsSnapshot self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_track(Track self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_track_source(TrackSource self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_u_32(int self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_u_64(BigInt self, SseSerializer serializer);
+
+  @protected
   void sse_encode_u_8(int self, SseSerializer serializer);
 
   @protected
   void sse_encode_unit(void self, SseSerializer serializer);
-
-  @protected
-  void sse_encode_i_32(int self, SseSerializer serializer);
-
-  @protected
-  void sse_encode_bool(bool self, SseSerializer serializer);
 }
 
 // Section: wire_class

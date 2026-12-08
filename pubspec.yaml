@@ -14,6 +14,12 @@ dependencies:
   flutter_rust_bridge: 2.13.0
   rust_lib_dreamisle:
     path: rust_builder
+  file_picker: ^13.5.0
+  path_provider: ^2.1.6
+  window_manager: ^0.7.2
+  qr_flutter: ^4.1.0
+  cupertino_ui: ^1.1.8
+  liquid_glass_widgets: ^1.26.1
 
 dev_dependencies:
   flutter_test:

@@ -1,0 +1,216 @@
+{
+  "description": "Special full-line credit/copyright/sponsor/award regex rules. Keep patterns bounded and ReDoS-safe.",
+  "patterns": [
+    {
+      "id": "copyright-symbol",
+      "description": "℗ / © / (P) / (C) 版权行（含半角/全角括号）",
+      "pattern": "^(?:℗|©|\\(p\\)|\\(c\\)|（p）|（c）)",
+      "flags": "i",
+      "examples": [
+        "℗ 2024 Sony Music",
+        "© Copyright 2023",
+        "(P) 2022 Record Label"
+      ]
+    },
+    {
+      "id": "en-copyright-header",
+      "description": "English Copyright / Phonographic Copyright header",
+      "pattern": "^(?:phonographic\\s+)?copyright\\b(?=\\s*(?:[:：©℗]|\\([cCpP]\\)|\\d))",
+      "flags": "i",
+      "examples": [
+        "Copyright 2024 Example Records",
+        "Phonographic Copyright (P) 2023"
+      ]
+    },
+    {
+      "id": "en-all-rights-reserved",
+      "description": "All rights reserved standalone line",
+      "pattern": "^all rights reserved\\s*[.。]?\\s*$",
+      "flags": "i",
+      "examples": [
+        "All rights reserved."
+      ]
+    },
+    {
+      "id": "en-all-rights-reserved-notice",
+      "description": "All rights reserved followed by unauthorized/copyright notice",
+      "pattern": "^all rights reserved\\b.{0,120}?(?:unauthorized|未经|未經|copyright)",
+      "flags": "i",
+      "examples": [
+        "All rights reserved. Unauthorized reproduction is prohibited."
+      ]
+    },
+    {
+      "id": "en-unauthorized-notice",
+      "description": "Unauthorized copying/reproduction warning line",
+      "pattern": "^unauthorized\\b",
+      "flags": "i",
+      "examples": [
+        "Unauthorized copying, hiring, lending prohibited"
+      ]
+    },
+    {
+      "id": "zh-unauthorized-notice",
+      "description": "中文版权禁止声明（需同时包含「未经…许可/授权」与「不得/禁止/翻唱…」防误杀）",
+      "pattern": "^(?:未经|未經).{0,80}?(?:许可|許可|授权|授權|允许|允許|同意).{0,120}?(?:不得|禁止|严禁|嚴禁|请勿|請勿|切勿|不可|翻唱|翻錄|翻录|使用|商用|商业|商業|复制|複製|传播|傳播|转载|轉載|搬运|搬運|盗用|盜用|二改)",
+      "flags": "",
+      "examples": [
+        "未经著作权人书面许可，不得以任何方式（包括翻唱、翻录等）使用"
+      ]
+    },
+    {
+      "id": "zh-this-song-statement",
+      "description": "「本歌曲/本作品…来自/赞助/出品/发行/授权…」整句声明",
+      "pattern": "^(?:本歌曲|本作品|本节目|本節目|本单曲|本單曲|本专辑|本專輯|本曲).{0,120}?(?:来自|來自|出自|入选|入選|荣获|榮獲|获得|獲得|赞助|贊助|提供|出品|制作|製作|发行|發行|版权|版權|许可|許可|授权|授權|联合|聯合|打造|企划|企劃|推广|推廣|营销|營銷|运营|運營|独家|獨家)",
+      "flags": "",
+      "examples": [
+        "本歌曲来自〖飓风计划〗",
+        "本作品由某某音乐出品发行"
+      ]
+    },
+    {
+      "id": "zh-platform-incentive",
+      "description": "平台创作者激励计划/流量扶持/分成推广语",
+      "pattern": "(?:现金激励|現金激勵|流量扶持|版权分成|版權分成|词曲分成|詞曲分成|音乐人扶持|音樂人扶持)",
+      "flags": "",
+      "examples": [
+        "加入飓风计划享现金激励与流量扶持"
+      ]
+    },
+    {
+      "id": "zh-support-original-music",
+      "description": "扶持/助力/支持原创音乐口号",
+      "pattern": "^(?:扶持|助力|支持)原创(?:好)?音乐$",
+      "flags": "",
+      "examples": [
+        "扶持原创好音乐"
+      ]
+    },
+    {
+      "id": "zh-song-award-notice",
+      "description": "「歌曲于…荣获/入选/登榜…」获奖宣传句",
+      "pattern": "^歌曲于.{0,24}?(?:荣获|榮獲|获得|獲得|入选|入選|登榜|上榜)",
+      "flags": "",
+      "examples": [
+        "歌曲于2024年荣获年度金曲奖"
+      ]
+    },
+    {
+      "id": "zh-authority-name",
+      "description": "广电局/文旅厅/宣传部/版权局/文联等机构署名行",
+      "pattern": "^[「『【〖\\[]?.{1,24}(?:广电局|廣電局|文旅厅|文旅廳|文化厅|文化廳|宣传部|宣傳部|版权局|版權局|文联|文聯)[」』】〗\\]]?$",
+      "flags": "",
+      "examples": [
+        "【国家广电局】"
+      ]
+    },
+    {
+      "id": "zh-award-title",
+      "description": "优秀网络视听节目/五个一工程/中国当代歌曲创作精品工程等荣誉名称",
+      "pattern": "^[《「『【〖\\[]?(?:优秀网络视听(?:节目|作品)|五个一工程|中国当代歌曲创作精品工程)[》」』】〗\\]]?$",
+      "flags": "",
+      "examples": [
+        "《优秀网络视听作品》"
+      ]
+    },
+    {
+      "id": "zh-official-license",
+      "description": "正式/官方/正版/独家授权声明行",
+      "pattern": "^(?:正式|官方|正版|独家|獨家)(?:授权|授權).{0,20}$",
+      "flags": "",
+      "examples": [
+        "官方授权版本",
+        "正版授权"
+      ]
+    },
+    {
+      "id": "zh-thanks-or-sponsor",
+      "description": "鸣谢/特别鸣谢/赞助整行（无需冒号）",
+      "pattern": "^(?:特别鸣谢|特別鳴謝|鸣谢|鳴謝|赞助|贊助)",
+      "flags": "",
+      "examples": [
+        "特别鸣谢 某某工作室"
+      ]
+    },
+    {
+      "id": "zh-all-rights-reserved",
+      "description": "版权所有/翻版必究/翻录必究",
+      "pattern": "^(?:版权所有|版權所有|翻版必究|翻錄必究|翻录必究)",
+      "flags": "",
+      "examples": [
+        "版权所有 翻录必究"
+      ]
+    },
+    {
+      "id": "zh-guofeng-promo",
+      "description": "倾力打造国风音乐作品等品牌推广语",
+      "pattern": "^(?:全面|倾力|傾力|匠心|重磅|诚意|誠意|精心)?打造.{0,80}?(?:国风|國風).{0,80}?(?:作品|音乐|音樂|专辑|專輯|单曲|單曲)",
+      "flags": "",
+      "examples": [
+        "倾力打造国风音乐精品单曲"
+      ]
+    },
+    {
+      "id": "zh-guofeng-brand",
+      "description": "『国风新语』等国风品牌标签行",
+      "pattern": "^[『「【〖\\[]?\\s*(?:国风新语|國風新語)\\s*[』」】〗\\]]?$",
+      "flags": "",
+      "examples": [
+        "『国风新语』"
+      ]
+    },
+    {
+      "id": "zh-team-line",
+      "description": "「某某工作团队/制作团队/设计团队/宣发团队」独立署名行",
+      "pattern": "^[^：:\\r\\n]{2,30}(?:工作团队|工作團隊|制作团队|製作團隊|设计团队|設計團隊|宣发团队|宣發團隊)$",
+      "flags": "",
+      "examples": [
+        "某某音乐制作团队"
+      ]
+    },
+    {
+      "id": "en-special-thanks",
+      "description": "Special thanks line (without colon)",
+      "pattern": "^special\\s+thanks\\b",
+      "flags": "i",
+      "examples": [
+        "Special thanks to everyone"
+      ]
+    },
+    {
+      "id": "en-pc-line",
+      "description": "DDEX P-Line / C-Line 版权归属行（兼容 P-Line / P - Line / P Line / C-Line / C - Line / P/C Line）",
+      "pattern": "^[pc](?:\\s*[/&]\\s*[pc])?(?:\\s*[-–—]\\s*|\\s+)line\\b(?=\\s*(?:[:：]|\\d{4}))",
+      "flags": "i",
+      "examples": [
+        "P - Line: 2016 北京享耳音乐文化有限公司Sure Recordings Culture Co., Ltd.",
+        "C - Line: 2016 北京享耳音乐文化有限公司Sure Recordings Culture Co., Ltd.",
+        "P-Line: 2024 Sony Music Entertainment",
+        "C-line：2023 Universal Music"
+      ]
+    },
+    {
+      "id": "zh-ost-media-tagline",
+      "description": "影视/游戏/动漫/综艺或书名号标注的主题曲/片尾曲/推广曲/插曲副标题行",
+      "pattern": "^(?:(?:电影|電影|电视剧|電視劇|网剧|網劇|微电影|微電影|动画|動畫|动漫|動漫|番剧|番劇|影视剧|影視劇|影视|影視|国漫|國漫|综艺|綜藝|纪录片|紀錄片|话剧|話劇|音乐剧|音樂劇|舞台剧|舞台劇|游戏|遊戲|手游|手遊|端游|端遊|网游|網遊|广播剧|廣播劇|有声剧|有聲劇|短剧|短劇)\\s*(?:《[^《》\\r\\n]{1,40}》|[^，。！？,.!?:：\\r\\n]{1,24})|《[^《》\\r\\n]{1,40}》)\\s*(?:官方|电影|電影|影视|影視|片头|片頭|片尾|情感|人物|角色|概念|公益|贺岁|賀歲|年度|特别|特別|联合|聯合|原声|原聲|中文|英文|日文|国语|國語|粤语|粵語)?(?:片尾主题曲|片尾主題曲|片头主题曲|片頭主題曲|主题曲|主題曲|片尾曲|片头曲|片頭曲|推广曲|推廣曲|宣传曲|宣傳曲|插曲|概念曲|印象曲|角色曲|人物曲|情感曲|先导曲|先導曲|主打曲|主打歌|主题歌|主題歌|OST)$",
+      "flags": "i",
+      "examples": [
+        "《流浪地球2》主题曲",
+        "电视剧《庆余年》片尾曲",
+        "电影《你好，李焕英》推广曲",
+        "游戏《原神》角色曲"
+      ]
+    },
+    {
+      "id": "zh-promo-theme-tagline",
+      "description": "无书名号的活动/项目主题曲、推广曲、片尾曲等短副标题行（排除含代词/「的」/常见动词的正文歌词）",
+      "pattern": "^[^，。！？,.!?:：\\s我你您他她它咱谁誰的了着著过過吗嗎呢吧呀啊哦喔是像唱写寫听聽让讓给給把被在从從向对對首这這那每某]{3,24}(?:官方|特别|特別|年度|公益|贺岁|賀歲|片尾|片头|片頭)?(?:片尾主题曲|片尾主題曲|片头主题曲|片頭主題曲|主题曲|主題曲|片尾曲|片头曲|片頭曲|推广曲|推廣曲|宣传曲|宣傳曲|概念曲|印象曲|先导曲|先導曲|主题歌|主題歌)$",
+      "flags": "",
+      "examples": [
+        "致不易青年主题曲",
+        "王者荣耀十周年推广曲",
+        "英雄联盟全球总决赛主题曲"
+      ]
+    }
+  ]
+}
