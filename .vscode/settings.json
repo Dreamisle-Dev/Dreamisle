@@ -1,0 +1,5 @@
+{
+    "cmake.sourceDirectory": "${workspaceFolder}/windows",
+    "cmake.buildDirectory": "${workspaceFolder}/build/cmake-tools",
+    "cmake.configureOnOpen": false
+}
